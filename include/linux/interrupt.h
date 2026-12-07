@@ -63,6 +63,7 @@
  *                interrupt handler after suspending interrupts. For system
  *                wakeup devices users need to implement wakeup detection in
  *                their interrupt handlers.
+ * IRQF_PERF_AFFINE - Schedule the IRQ onto the performance CPUs.
  */
 #define IRQF_SHARED		0x00000080
 #define IRQF_PROBE_SHARED	0x00000100
@@ -76,6 +77,9 @@
 #define IRQF_NO_THREAD		0x00010000
 #define IRQF_EARLY_RESUME	0x00020000
 #define IRQF_COND_SUSPEND	0x00040000
+/* IRQF_PERF_AFFINE: schedule IRQ onto performance CPUs (currently
+ * ignored by the IRQ core; defined for driver compatibility). */
+#define IRQF_PERF_AFFINE	0x00080000
 
 #define IRQF_TIMER		(__IRQF_TIMER | IRQF_NO_SUSPEND | IRQF_NO_THREAD)
 
