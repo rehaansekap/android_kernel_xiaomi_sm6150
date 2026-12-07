@@ -52,6 +52,28 @@ bool kthread_is_per_cpu(struct task_struct *k);
 	__k;								   \
 })
 
+/**
+ * kthread_run_perf_critical - create and wake a perf-critical kthread.
+ * @mask: cpumask of performance CPUs to affine the thread to
+ * @threadfn: the function to run until signal_pending(current).
+ * @data: data ptr for @threadfn.
+ * @namefmt: printf-style name for the thread.
+ *
+ * Description: Convenient wrapper for kthread_create() followed by
+ * kthread_bind_mask() and wake_up_process(). Returns the kthread or
+ * ERR_PTR(-ENOMEM). The thread is affine to the CPUs in @mask.
+ */
+#define kthread_run_perf_critical(mask, threadfn, data, namefmt, ...) \
+({ \
+	struct task_struct *__k \
+		= kthread_create(threadfn, data, namefmt, ## __VA_ARGS__); \
+	if (!IS_ERR(__k)) { \
+		kthread_bind_mask(__k, mask); \
+		wake_up_process(__k); \
+	} \
+	__k; \
+})
+
 void free_kthread_struct(struct task_struct *k);
 void kthread_bind(struct task_struct *k, unsigned int cpu);
 void kthread_bind_mask(struct task_struct *k, const struct cpumask *mask);
