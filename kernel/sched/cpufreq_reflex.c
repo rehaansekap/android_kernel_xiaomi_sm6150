@@ -196,11 +196,6 @@ static void rfx_deferred_update(struct rfx_policy *rfx_pol)
 	}
 }
 
-static inline unsigned long map_util_perf(unsigned long util)
-{
-	return util + (util >> 2);
-}
-
 static inline unsigned int rfx_map_util_freq(unsigned long util,
 					     unsigned int freq,
 					     unsigned long max)
