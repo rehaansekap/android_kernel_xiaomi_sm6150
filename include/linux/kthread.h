@@ -202,4 +202,15 @@ bool kthread_cancel_delayed_work_sync(struct kthread_delayed_work *work);
 
 void kthread_destroy_worker(struct kthread_worker *worker);
 
+/*
+ * Compatibility shim: the boost drivers and kgsl in this tree were imported
+ * from a kernel that carries the perf-critical kthread infrastructure, which
+ * is absent here. Fall back to a regular kthread; the scheduler decides where
+ * it runs.
+ */
+#ifndef kthread_run_perf_critical
+#define kthread_run_perf_critical(cpu_mask, threadfn, data, namefmt, ...) \
+	kthread_run(threadfn, data, namefmt, ##__VA_ARGS__)
+#endif
+
 #endif /* _LINUX_KTHREAD_H */

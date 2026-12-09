@@ -915,4 +915,16 @@ cpumap_print_to_pagebuf(bool list, char *buf, const struct cpumask *mask)
 	[0] =  1UL							\
 } }
 
+/*
+ * Compatibility shim: cpu_lp_mask / cpu_perf_mask come from the perf-critical
+ * kthread patch set, which this tree does not carry. Report all possible CPUs
+ * so callers degrade to the default affinity instead of failing to build.
+ */
+#ifndef cpu_lp_mask
+#define cpu_lp_mask	cpu_possible_mask
+#endif
+#ifndef cpu_perf_mask
+#define cpu_perf_mask	cpu_possible_mask
+#endif
+
 #endif /* __LINUX_CPUMASK_H */
