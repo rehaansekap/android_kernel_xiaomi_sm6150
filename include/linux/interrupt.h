@@ -77,6 +77,15 @@
 #define IRQF_EARLY_RESUME	0x00020000
 #define IRQF_COND_SUSPEND	0x00040000
 
+/*
+ * Compatibility shim: this tree does not carry the IRQF_PERF_AFFINE flag from
+ * the perf-critical IRQ patch set. Define it as 0 so the GPU IRQ keeps the
+ * default affinity handling instead of failing to build.
+ */
+#ifndef IRQF_PERF_AFFINE
+#define IRQF_PERF_AFFINE	0x00000000
+#endif
+
 #define IRQF_TIMER		(__IRQF_TIMER | IRQF_NO_SUSPEND | IRQF_NO_THREAD)
 
 /*
