@@ -12,8 +12,8 @@ cc_library_headers {
 
 cc_defaults {
     name: "generated_kernel_header_defaults",
-    generated_headers: ["qcom_uapi_headers"],
-    export_generated_headers: ["qcom_uapi_headers"],
+    header_libs: ["qcom_uapi_headers"],
+    export_header_lib_headers: ["qcom_uapi_headers"],
     vendor_available: true,
     recovery_available: true,
 }
