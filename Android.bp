@@ -1,0 +1,24 @@
+// Kernel UAPI headers for HALs (display/audio) on AOSPA/CLO A17.
+// Provides the "generated_kernel_header_defaults" module expected by
+// hardware/qcom-caf/common/Android.bp (vendor/lineage's generator does not
+// exist in AOSPA).
+
+cc_library_headers {
+    name: "qcom_uapi_headers",
+    export_include_dirs: ["qcom_uapi"],
+    vendor_available: true,
+    recovery_available: true,
+}
+
+cc_defaults {
+    name: "generated_kernel_header_defaults",
+    generated_headers: ["qcom_uapi_headers"],
+    export_generated_headers: ["qcom_uapi_headers"],
+    vendor_available: true,
+    recovery_available: true,
+}
+
+cc_library_headers {
+    name: "generated_kernel_headers",
+    defaults: ["generated_kernel_header_defaults"],
+}
